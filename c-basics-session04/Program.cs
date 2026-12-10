@@ -43,6 +43,129 @@ namespace c_basics_session04
             #region Q4
             PrintBookTitle("Clean Code");
             #endregion
+
+            using System;
+
+internal class Program
+        {
+            // ================= METHODS =================
+
+            #region Q1
+            static void AddBonusPages(int pages)
+            {
+                pages += 50;
+            }
+            #endregion
+
+            #region Q2
+            static void ApplyDiscount(double[] prices)
+            {
+                prices[0] -= 5;
+            }
+            #endregion
+
+            #region Q3
+            static void AddBonusPagesByRef(ref int pages)
+            {
+                pages += 50;
+            }
+            #endregion
+
+            #region Q4
+            static void ReplaceArray(ref double[] prices)
+            {
+                prices = new double[] { 10.0, 12.5, 15.0 };
+            }
+            #endregion
+
+            #region Q5
+            static bool TryGetPrice(string title, out double price)
+            {
+                if (title == "Clean Code")
+                {
+                    price = 25.5;
+                    return true;
+                }
+
+                price = 0;
+                return false;
+            }
+            #endregion
+
+
+            static void Main(string[] args)
+            {
+                #region Q5 
+
+                int pages = 400;
+
+                AddBonusPages(pages);
+
+                Console.WriteLine(pages);
+
+                #endregion
+
+
+                #region Q6
+
+                double[] prices = { 25.5, 40.0 };
+
+                ApplyDiscount(prices);
+
+                Console.WriteLine(prices[0]);
+
+                #endregion
+
+
+                #region Q7
+
+                int pages2 = 400;
+
+                AddBonusPagesByRef(ref pages2);
+
+                Console.WriteLine(pages2);
+
+                #endregion
+
+
+                #region Q8
+
+                double[] prices2 = { 25.5, 40.0 };
+
+                ReplaceArray(ref prices2);
+
+                Console.WriteLine(prices2.Length);
+
+                #endregion
+
+
+                #region Q9
+
+                bool result = TryGetPrice("Clean Code", out double price);
+
+                Console.WriteLine(result);
+                Console.WriteLine(price);
+
+                #endregion
+
+                #region Q6
+
+                static void PrintBookInfo(string title, int pages = 300)
+                {
+                    Console.WriteLine("Title: " + title);
+                    Console.WriteLine("Pages: " + pages);
+                }
+
+                // Inside Main
+                PrintBookInfo("Clean Code");
+
+                PrintBookInfo("Refactoring", 464);
+
+                #endregion
+
+            }
         }
+
     }
+}
 }
